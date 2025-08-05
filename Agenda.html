@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda de Assembleias</title>
+  <style>
+   /* Tema Claro com Azul-marinho */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f5f5;
+  margin: 0;
+  padding: 20px;
+  color: #222;
+}
+<body>
+  <div class="container">
+    <!-- TODO: mova tudo que está no body para dentro daqui -->
+  </div>
+</body>
+ {
+  max-width: 1000px;
+  margin: auto;
+  background: #f9f9f9;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+h1 {
+  text-align: center;
+  color: #003366;
+  margin-bottom: 20px;
+}
+
+/* Logo */
+.logo {
+  display: block;
+  margin: 0 auto 100px;
+  max-height: 300px;
+  max-width: 500px;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+}
+
+
+
+/* Controles de topo */
+.top-controls {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#filterCondo {
+  flex: 1;
+  padding: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  color: #222;
+}
+
+/* Formulário */
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+form input, form select {
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #222;
+}
+.btn-group {
+  grid-column: span 2;
+  display: flex;
+  gap: 10px;
+}
+.btn {
+  flex: 1;
+  padding: 10px;
+  background: #003366;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #002244;
+}
+.btn.cancel {
+  background: #ccc;
+  color: #333;
+}
+.btn.cancel:hover {
+  background: #bbb;
+}
+
+/* Tabela de Agendamentos */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #222;
+}
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+th {
+  background: #003366;
+  color: #fff;
+}
+tr:hover {
+  background: #f1f1f1;
+}
+.highlight {
+  background: #e6f0fa !important;
+}
+.no-data td {
+  color: #888;
+}
+.action-btn {
+  margin-right: 5px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.edit-btn {
+  background: #ffc107;
+  color: #000;
+}
+.delete-btn {
+  background: #dc3545;
+  color: #fff;
+}
+
+/* Botão Exportar PDF */
+#exportBtn {
+  display: block;
+  margin: 10px 0;
+  padding: 6px 12px;
+  background: #003366;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  max-width: 150px;
+}
+#exportBtn:hover {
+  background: #002244;
+}
+
+/* Calendário */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+}
+.calendar-header button {
+  padding: 6px 12px;
+  border: none;
+  background: #003366;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.calendar-header button:hover {
+  background: #002244;
+}
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  margin-top: 20px;
+  gap: 5px;
+}
+.weekday {
+  text-align: center;
+  font-weight: bold;
+  padding: 6px 0;
+  background: #eee;
+  border-radius: 4px;
+  color: #222;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.day {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 80px;
+  position: relative;
+  cursor: pointer;
+  color: #222;
+}
+.day.today {
+  border: 2px solid #003366;
+}
+.day-number {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.event {
+  background: #003366;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 4px;
+  margin-top: 3px;
+  border-radius: 4px;
+  display: block;
+  word-break: break-word;
+}
+.holiday-label {
+  font-size: 10px;
+  color: #c00;
+  display: block;
+  margin-top: 3px;
+  font-style: italic;
+}
+
+/* Impressão: exibe apenas tabela */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  table, table * {
+    visibility: visible;
+  }
+  table {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  .logo {
+    max-width: 100%;
+    max-height: 150px;
+    margin-bottom: 30px;
+  }
+
+  h1, h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .top-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-group {
+    grid-column: span 1;
+    flex-direction: column;
+  }
+
+  .btn, .btn.cancel {
+    width: 100%;
+  }
+
+  table {
+    font-size: 11px;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  th, td {
+    padding: 8px;
+  }
+
+  .calendar-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .calendar {
+    gap: 5px;
+  }
+
+  .day {
+    min-height: 60px;
+    padding: 5px;
+    font-size: 12px;
+  }
+
+  .event {
+    font-size: 10px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <img src="Logo Original.png" alt="Logo" class="logo">
+
+    <h1>Agenda de Assembleias e Reuniões</h1>
+
+    <div class="top-controls">
+      <input type="text" id="filterCondo" placeholder="Filtrar condomínio...">
+    </div>
+
+    <form id="agendaForm">
+      <select id="condominio" required></select>
+      <input type="date" id="data" required>
+      <input type="time" id="hora" required>
+      <input type="text" id="evento" placeholder="Título do Evento" required>
+      <select id="local" required>
+        <option value="">Formato da Assembleia</option>
+        <option>Presencial</option>
+        <option>Virtual</option>
+        <option>Híbrida</option>
+      </select>
+      <select id="tipo" required>
+        <option value="">Tipo de Assembleia</option>
+        <option>Ordinária</option>
+        <option>Extraordinária</option>
+        <option>Instalação</option>
+      </select>
+      <input type="text" id="responsavel" placeholder="Responsável" required>
+      <div class="btn-group">
+        <button type="submit" class="btn">Salvar</button>
+        <button type="button" class="btn cancel" onclick="cancelEdit()">Cancelar</button>
+      </div>
+    </form>
+
+    <h2>Agendamentos</h2>
+    <table>
+      <thead>
+        <tr><th>Condomínio</th><th>Data</th><th>Hora</th><th>Evento</th><th>Formato</th><th>Tipo</th><th>Responsável</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="agendaBody"></tbody>
+    </table>
+    <button id="exportBtn" onclick="exportPDF()">Exportar PDF</button>
+
+    <div class="calendar-header">
+      <button onclick="changeMonth(-1)">&larr; Mês Anterior</button>
+      <h2 id="calendarTitle"></h2>
+      <button onclick="changeMonth(1)">Próximo Mês &rarr;</button>
+    </div>
+    <div class="weekdays">
+      <div class="weekday">Segunda</div><div class="weekday">Terça</div><div class="weekday">Quarta</div>
+      <div class="weekday">Quinta</div><div class="weekday">Sexta</div><div class="weekday">Sábado</div>
+      <div class="weekday">Domingo</div>
+    </div>
+    <div class="calendar" id="calendar"></div>
+  </div>
+
+  <script>
+    // Lista completa com acentos
+    const condominios = [
+      "ASSOCIAÇÃO DE MORADORES RESIDENCIAL HORTO FLORESTAL",
+      "ASSOCIAÇÃO DOS TITULARES DE DIREITOS R. L. I. L. JARDIM VILA INGLESA",
+      "BELLA FIORI RESIDENCIAL","COND. PROFESSORA DENISE",
+      "CONDOMÍNIO DO EDIFÍCIO RESIDENCIAL BEATRIZ","CONDOMÍNIO EDIFÍCIO LE BARON",
+      "CONDOMÍNIO EDIFÍCIO ABÍLIO ALVARENGA DA SILVA","CONDOMÍNIO EDIFÍCIO ALPHA BETA E GAMA",
+      "CONDOMÍNIO EDIFÍCIO ATENAS","CONDOMÍNIO EDIFÍCIO JARDIM DAS VIOLETAS",
+      "CONDOMÍNIO EDIFÍCIO MARIANA","CONDOMÍNIO PARQUE SINFONIA","CONDOMÍNIO RENASCENÇA",
+      "CONDOMÍNIO RESERVA DO LAGO","CONDOMÍNIO RESIDENCIAL SPAZIO SARTORI",
+      "CONDOMÍNIO RESIDENCIAL ALPHA PARQUE","CONDOMÍNIO RESIDENCIAL ANA CRISTINA",
+      "CONDOMÍNIO RESIDENCIAL BELA VISTA","CONDOMÍNIO RESIDENCIAL ESPANHA",
+      "CONDOMÍNIO RESIDENCIAL FÓRUM NOVO","CONDOMÍNIO RESIDENCIAL MAJESTIC",
+      "CONDOMÍNIO RESIDENCIAL MANCHESTER","CONDOMÍNIO RESIDENCIAL SUN PLACE",
+      "CONDOMÍNIO RESIDENCIAL VOLPI","CONDOMÍNIO SÍTIO DAS HORTÊNSIAS",
+      "CONDOMÍNIO VILÁGIO VILLE","CONDOMÍNIO VILLA D'ÁQUA",
+      "CONJ. RESIDENCIAL EDIFÍCIO TURQUESA","CONJ. RES. EDIFÍCIO DIAMANTE",
+      "CONJ. RES. EDIFÍCIO ESMERALDA","CONJUNTO HABITACIONAL DOUTOR ELISEU RODRIGUES VIEIRA",
+      "CONJUNTO RESIDENCIAL ANTENOR BADDINI","EDIFÍCIO ESTRELA DALVA",
+      "EDIFÍCIO MARIA FERNANDA","EDIFÍCIO MONA","EDIFÍCIO MORADA MANCHESTER",
+      "EDIFÍCIO PRIMAVERA","EDIFÍCIO SÃO GUILHERME","EDIFÍCIO VICTÓRIA I E VICTÓRIA II",
+      "GRAND TERRACE TRUJILLO","ILHA DE MÁLAGA","NATURAL PARK RESIDENCIAL",
+      "OLGA VERT RESIDENCIAL CLUBE","RESIDENCIAL BELLA EUROPA","RESIDENCIAL BUTIÁ",
+      "RESIDENCIAL CAMPO BELLO","RESIDENCIAL CAMPOS DO CONDE","RESIDENCIAL CATARINA XVIII",
+      "RESIDENCIAL COMENDADOR RODOVALHO","RESIDENCIAL DALÍAS","RESIDENCIAL ESPERANZA",
+      "RESIDENCIAL FLAMBOYANT","RESIDENCIAL FLECHEIRAS","RESIDENCIAL HORTO FLAMBOYANT",
+      "RESIDENCIAL JARDIM DO ÉDEN","RESIDENCIAL MARIA EDUARDA","RESIDENCIAL OLYMPIA",
+      "RESIDENCIAL PRAÇA VERDE","RESIDENCIAL SÃO LOURENÇO","RESIDENCIAL TIÊ",
+      "RESIDENCIAL TOLEDO","RESIDENCIAL VALE VERDE WANEL VILLE","RESIDENCIAL VIENA",
+      "RESIDENCIAL VILA HAYMAN","ÚNICO CONDOMÍNIO CLUBE","VILA ARVOREDO",
+      "VILLA VIC VOTORANTIM CONDOMÍNIO SALERNO"
+    ];
+
+    const condominioSelect = document.getElementById('condominio');
+    const filterCondo = document.getElementById('filterCondo');
+    let agenda = JSON.parse(localStorage.getItem('agenda')) || [];
+    let editIndex = null;
+
+    // Feriados com nome e tipo
+    const holidays = [
+      { date:'2025-01-01', name:'Confraternização Universal', type:'Federal' },
+      { date:'2025-04-21', name:'Tiradentes', type:'Federal' },
+      { date:'2025-05-01', name:'Dia do Trabalhador', type:'Federal' },
+      { date:'2025-07-09', name:'Revolução Constitucionalista', type:'Estadual (SP)' },
+      { date:'2025-08-15', name:'Assunção de Nossa Senhora', type:'Municipal (Sorocaba)' },
+      { date:'2025-09-07', name:'Independência do Brasil', type:'Federal' },
+      { date:'2025-10-12', name:'Nossa Senhora Aparecida', type:'Federal' },
+      { date:'2025-11-02', name:'Finados', type:'Federal' },
+      { date:'2025-11-15', name:'Proclamação da República', type:'Federal' },
+      { date:'2025-12-25', name:'Natal', type:'Federal' }
+    ];
+
+    function populateCondos() {
+      condominioSelect.innerHTML = '<option value="">Selecione o condomínio</option>';
+      condominios.forEach(name => {
+        const opt = document.createElement('option'); opt.text = name; opt.value = name;
+        condominioSelect.appendChild(opt);
+      });
+    }
+
+    filterCondo.addEventListener('input', () => {
+      const term = filterCondo.value.toLowerCase();
+      Array.from(condominioSelect.options).forEach(opt => {
+        opt.style.display = (!opt.value || opt.text.toLowerCase().includes(term)) ? 'block':'none';
+      });
+    });
+
+    function formatDateBR(iso) { const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; }
+
+    function renderAgenda() {
+      const body = document.getElementById('agendaBody'); body.innerHTML='';
+      if(!agenda.length){ body.innerHTML='<tr class="no-data"><td colspan="8">Nenhuma assembleia agendada.</td></tr>'; return; }
+      agenda.sort((a,b)=>new Date(a.data+'T'+a.hora)-new Date(b.data+'T'+b.hora));
+      agenda.forEach((item,i)=>{
+        const tr=document.createElement('tr');
+        if(new Date(item.data+'T'+item.hora)>new Date()&&i===0) tr.classList.add('highlight');
+        tr.innerHTML=`<td>${item.condominio}</td><td>${formatDateBR(item.data)}</td><td>${item.hora}</td><td>${item.evento}</td><td>${item.local}</td><td>${item.tipo}</td><td>${item.responsavel}</td><td><button class="action-btn edit-btn" onclick="startEdit(${i})">Editar</button><button class="action-btn delete-btn" onclick="confirmDelete(${i})">Excluir</button></td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    document.getElementById('agendaForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const dataObj={ condominio:condominioSelect.value, data:document.getElementById('data').value, hora:document.getElementById('hora').value, evento:document.getElementById('evento').value, local:document.getElementById('local').value, tipo:document.getElementById('tipo').value, responsavel:document.getElementById('responsavel').value };
+      if(editIndex===null) agenda.push(dataObj); else{ agenda[editIndex]=dataObj; editIndex=null; }
+      localStorage.setItem('agenda',JSON.stringify(agenda)); renderAgenda(); renderCalendar(); resetForm();
+    });
+
+    function exportPDF(){ window.print(); }
+    function startEdit(i){ const item=agenda[i]; editIndex=i; condominioSelect.value=item.condominio; document.getElementById('data').value=item.data; document.getElementById('hora').value=item.hora; document.getElementById('evento').value=item.evento; document.getElementById('local').value=item.local; document.getElementById('tipo').value=item.tipo; document.getElementById('responsavel').value=item.responsavel; document.querySelector('button[type="submit"]').textContent='Atualizar'; }
+    function cancelEdit(){ editIndex=null; resetForm(); }
+    function confirmDelete(i){ if(confirm('Deseja excluir este agendamento?')) deleteEvent(i); }
+    function deleteEvent(i){ agenda.splice(i,1); localStorage.setItem('agenda',JSON.stringify(agenda)); renderAgenda(); renderCalendar(); }
+    function resetForm(){ document.getElementById('agendaForm').reset(); document.querySelector('button[type="submit"]').textContent='Salvar'; }
+
+    // Calendário
+    const calendar=document.getElementById('calendar'); const calendarTitle=document.getElementById('calendarTitle'); let currentMonth=new Date().getMonth(), currentYear=new Date().getFullYear();
+    function changeMonth(offset){ currentMonth+=offset; if(currentMonth>11){currentMonth=0;currentYear++;} if(currentMonth<0){currentMonth=11;currentYear--;} renderCalendar(); }
+    function renderCalendar(){ calendar.innerHTML=''; calendarTitle.textContent=new Date(currentYear,currentMonth).toLocaleString('pt-BR',{month:'long',year:'numeric'}); const firstDay=new Date(currentYear,currentMonth,1).getDay(); const blanks=(firstDay+6)%7; for(let i=0;i<blanks;i++) calendar.appendChild(document.createElement('div')); const days=new Date(currentYear,currentMonth+1,0).getDate(); for(let d=1;d<=days;d++){ const cell=document.createElement('div'); cell.className='day'; const dd=String(d).padStart(2,'0'); const mm=String(currentMonth+1).padStart(2,'0'); const dateStr=`${currentYear}-${mm}-${dd}`; cell.innerHTML=`<div class="day-number">${d}</div>`; if(new Date().toISOString().slice(0,10)===dateStr) cell.classList.add('today'); const hol=holidays.find(h=>h.date===dateStr); if(hol){ const hl=document.createElement('span'); hl.className='holiday-label'; hl.textContent=`${hol.name} (${hol.type})`; cell.appendChild(hl); } agenda.filter(evt=>evt.data===dateStr).forEach(evt=>{ const ev=document.createElement('span'); ev.className='event'; ev.textContent=`${evt.evento} (${evt.hora})`; cell.appendChild(ev); }); cell.onclick=()=>{ const evs=agenda.filter(evt=>evt.data===dateStr); if(evs.length){ let msg=`Assembleias em ${formatDateBR(dateStr)}:\n`; evs.forEach(e=>msg+=`- ${e.evento} às ${e.hora} @ ${e.condominio}\n`); if(confirm(msg+'\nDeseja imprimir?')){ const w=window.open(); w.document.write(`<pre>${msg}</pre>`); w.print(); } } }; calendar.appendChild(cell);} }
+
+    // Inicialização
+    populateCondos(); renderAgenda(); renderCalendar();
+  </script>
+</body>
+</html>
+
+
